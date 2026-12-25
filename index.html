@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Алия">
+    <meta name="theme-color" content="#040614">
+    <title>Алия, ты — вся моя Вселенная</title>
+
+    <!-- Elegant Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --bg-deep: #040614;
+            --bg-navy: #0b1026;
+            --sapphire: #4f8cff;
+            --rose-quartz: #ff9ec7;
+            --lavender: #b89aff;
+            --starlight: #f6f8ff;
+            --glass-bg: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-navy) 50%, #050818 100%);
+            color: var(--starlight);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            min-height: 100dvh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .serif {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        /* Vibrant, glowing cosmic nebulas (Sapphire, Rose Quartz, Lavender, Starlight) */
+        .nebula-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 0%, rgba(79, 140, 255, 0.16) 0%, transparent 55%);
+        }
+        .nebula-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(110px);
+            will-change: transform;
+            animation: floatNebula 22s ease-in-out infinite alternate;
+        }
+        .nebula-1 {
+            width: 85vw; height: 85vw; max-width: 720px; max-height: 720px;
+            background: radial-gradient(circle, rgba(79, 140, 255, 0.42) 0%, rgba(79, 140, 255, 0.08) 55%, transparent 75%);
+            top: -18%; left: -24%;
+        }
+        .nebula-2 {
+            width: 80vw; height: 80vw; max-width: 680px; max-height: 680px;
+            background: radial-gradient(circle, rgba(255, 158, 199, 0.36) 0%, rgba(184, 154, 255, 0.12) 55%, transparent 75%);
+            top: 28%; right: -26%;
+            animation-delay: -7s;
+        }
+        .nebula-3 {
+            width: 75vw; height: 75vw; max-width: 620px; max-height: 620px;
+            background: radial-gradient(circle, rgba(184, 154, 255, 0.34) 0%, rgba(79, 140, 255, 0.1) 55%, transparent 75%);
+            bottom: -16%; left: -12%;
+            animation-delay: -13s;
+        }
+        .nebula-4 {
+            width: 55vw; height: 55vw; max-width: 460px; max-height: 460px;
+            background: radial-gradient(circle, rgba(246, 248, 255, 0.18) 0%, transparent 70%);
+            top: 12%; right: 12%;
+            animation-delay: -4s;
+        }
+
+        @keyframes floatNebula {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(28px, -22px, 0) scale(1.08); }
+        }
+
+        /* Retina full-screen Canvas */
+        #cosmos-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100dvh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Subtle scroll progress line */
+        #scroll-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 0%;
+            z-index: 60;
+            background: linear-gradient(90deg, #4f8cff, #b89aff, #ff9ec7, #ffffff);
+            box-shadow: 0 0 12px rgba(255, 158, 199, 0.85);
+            pointer-events: none;
+        }
+
+        /* Top-right minimal pill toggles */
+        .top-bar {
+            position: fixed;
+            top: max(env(safe-area-inset-top), 14px);
+            right: max(env(safe-area-inset-right), 16px);
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pill-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 13px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 24px rgba(4, 6, 20, 0.35);
+            color: var(--starlight);
+            font-size: 11px;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: transform 0.25s var(--ease-smooth), border-color 0.25s ease, background 0.25s ease;
+        }
+        .pill-toggle:active {
+            transform: scale(0.94);
+        }
+        .pill-toggle.active {
+            background: linear-gradient(135deg, rgba(184, 154, 255, 0.24), rgba(255, 158, 199, 0.18));
+            border-color: rgba(255, 158, 199, 0.5);
+        }
+
+        /* Luminous text gradient */
+        .star-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #c8ddff 35%, #e2caff 68%, #ffb6d6 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Crystal-clear glassmorphism cards */
+        .glass-card {
+            position: relative;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.28),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+                0 20px 50px rgba(4, 6, 20, 0.45);
+            overflow: hidden;
+        }
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), rgba(255, 158, 199, 0.4), transparent);
+            pointer-events: none;
+        }
+
+        /* Smooth scroll reveal (fade + scale + unblur) */
+        .reveal-card {
+            opacity: 0;
+            transform: translateY(30px) scale(0.96);
+            filter: blur(8px);
+            transition:
+                opacity 0.9s var(--ease-smooth),
+                transform 0.9s var(--ease-smooth),
+                filter 0.9s var(--ease-smooth);
+            will-change: opacity, transform, filter;
+        }
+        .reveal-card.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0px);
+        }
+
+        /* Layout shell honoring iPhone safe areas */
+        .page-shell {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: max(env(safe-area-inset-top), 20px) max(env(safe-area-inset-right), 18px) max(env(safe-area-inset-bottom), 56px) max(env(safe-area-inset-left), 18px);
+        }
+
+        /* Primary luminous button */
+        .cosmic-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 30px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(79, 140, 255, 0.28), rgba(184, 154, 255, 0.24), rgba(255, 158, 199, 0.28));
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            color: #ffffff;
+            font-size: 0.92rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.4),
+                0 12px 32px rgba(79, 140, 255, 0.22),
+                0 0 24px rgba(255, 158, 199, 0.16);
+            cursor: pointer;
+            transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .cosmic-btn:active {
+            transform: scale(0.95);
+            border-color: rgba(255, 255, 255, 0.65);
+        }
+
+        /* Hero emblem float animation */
+        .hero-emblem {
+            animation: emblemPulse 5s ease-in-out infinite;
+            filter: drop-shadow(0 0 18px rgba(184, 154, 255, 0.65));
+        }
+        @keyframes emblemPulse {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-6px) scale(1.06); }
+        }
+
+        /* Subtle scroll indicator */
+        .scroll-cue {
+            animation: cueFloat 2.4s ease-in-out infinite;
+        }
+        @keyframes cueFloat {
+            0%, 100% { transform: translateY(0); opacity: 0.55; }
+            50% { transform: translateY(7px); opacity: 1; }
+        }
+
+        /* Constellation stage */
+        .constellation-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: 20px;
+            background: radial-gradient(circle at 50% 45%, rgba(79, 140, 255, 0.18) 0%, rgba(184, 154, 255, 0.08) 45%, rgba(4, 6, 20, 0.4) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+        }
+        .star-btn {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 3;
+            transition: transform 0.3s var(--ease-smooth);
+        }
+        .star-btn.active {
+            transform: translate(-50%, -50%) scale(1.22);
+        }
+        .star-btn svg {
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 18px rgba(255, 158, 199, 0.65));
+        }
+
+        /* Scale of Love range slider */
+        input[type="range"].love-range {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 5px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            outline: none;
+        }
+        input[type="range"].love-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffffff, #ffd6e9 55%, #b89aff);
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 0 6px rgba(184, 154, 255, 0.22), 0 0 20px rgba(255, 158, 199, 0.65);
+            cursor: pointer;
+            transition: transform 0.2s var(--ease-smooth);
+        }
+        input[type="range"].love-range:active::-webkit-slider-thumb {
+            transform: scale(1.15);
+        }
+
+        /* Hold-to-reveal secret letter button */
+        .hold-circle {
+            position: relative;
+            width: 128px;
+            height: 128px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28), 0 0 28px rgba(184, 154, 255, 0.18);
+            cursor: pointer;
+            touch-action: none;
+            transition: transform 0.25s var(--ease-smooth);
+        }
+        .hold-circle:active {
+            transform: scale(0.95);
+        }
+        .hold-svg {
+            position: absolute;
+            inset: -5px;
+            width: calc(100% + 10px);
+            height: calc(100% + 10px);
+            transform: rotate(-90deg);
+            pointer-events: none;
+        }
+        .letter-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(14px);
+            transition: max-height 1s var(--ease-smooth), opacity 1s ease, transform 0.9s var(--ease-smooth), margin-top 0.8s var(--ease-smooth);
+        }
+        .letter-content.open {
+            max-height: 360px;
+            opacity: 1;
+            transform: translateY(0);
+            margin-top: 28px;
+        }
+
+        /* Time counter glowing numbers */
+        .time-cell {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 20px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+        .time-value {
+            text-shadow: 0 0 20px rgba(200, 221, 255, 0.55), 0 0 34px rgba(255, 158, 199, 0.28);
+        }
+
+        /* Finale reveal & radiant flash */
+        .finale-flash {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            pointer-events: none;
+            background: radial-gradient(circle at center, rgba(255, 220, 238, 0.35) 0%, rgba(184, 154, 255, 0.16) 45%, transparent 75%);
+            opacity: 0;
+            transition: opacity 0.8s var(--ease-smooth);
+        }
+        .finale-flash.active {
+            opacity: 1;
+        }
+        .finale-reveal {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(16px) scale(0.97);
+            transition: max-height 1s var(--ease-smooth), opacity 1s ease, transform 0.9s var(--ease-smooth), margin-top 0.8s var(--ease-smooth);
+        }
+        .finale-reveal.open {
+            max-height: 280px;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            margin-top: 28px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .nebula-orb, .hero-emblem, .scroll-cue { animation: none !important; }
+            .reveal-card { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Shared SVG Gradients -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <linearGradient id="cosmosGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="40%" stop-color="#a8c9ff"/>
+                <stop offset="75%" stop-color="#d2b8ff"/>
+                <stop offset="100%" stop-color="#ff9ec7"/>
+            </linearGradient>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4f8cff"/>
+                <stop offset="50%" stop-color="#b89aff"/>
+                <stop offset="100%" stop-color="#ff9ec7"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Scroll progress bar -->
+    <div id="scroll-line" aria-hidden="true"></div>
+
+    <!-- Vibrant cosmic nebulas -->
+    <div class="nebula-layer" aria-hidden="true">
+        <div class="nebula-orb nebula-1"></div>
+        <div class="nebula-orb nebula-2"></div>
+        <div class="nebula-orb nebula-3"></div>
+        <div class="nebula-orb nebula-4"></div>
+    </div>
+
+    <!-- Full-screen Retina Canvas -->
+    <canvas id="cosmos-canvas"></canvas>
+
+    <!-- Cinematic radial flash for Finale -->
+    <div id="finale-flash" class="finale-flash" aria-hidden="true"></div>
+
+    <!-- Top-right compact pill toggles (Gyroscope & Sound) -->
+    <div class="top-bar">
+        <button id="gyro-btn" class="pill-toggle" type="button" aria-label="Гироскоп">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9" stroke="url(#cosmosGrad)" stroke-width="1.5"/>
+                <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(42 12 12)" stroke="url(#cosmosGrad)" stroke-width="1.2"/>
+                <circle cx="12" cy="12" r="1.5" fill="#ffffff"/>
+            </svg>
+            <span id="gyro-text">Параллакс</span>
+        </button>
+
+        <button id="sound-btn" class="pill-toggle active" type="button" aria-label="Звук">
+            <svg id="sound-icon" width="13" height="13" viewBox="0 0 24 24" fill="none">
+                <path d="M11 5L6 9H3V15H6L11 19V5Z" stroke="url(#cosmosGrad)" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" stroke="url(#cosmosGrad)" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span id="sound-text">Звук</span>
+        </button>
+    </div>
+
+    <!-- Main vertical scroll content -->
+    <main class="page-shell">
+
+        <!-- 1. HERO SECTION -->
+        <section class="min-h-[100dvh] flex flex-col items-center justify-center text-center py-16">
+            <div class="hero-emblem mb-7">
+                <svg width="68" height="68" viewBox="0 0 64 64" fill="none">
+                    <path d="M32 6L37.8 26.2L58 32L37.8 37.8L32 58L26.2 37.8L6 32L26.2 26.2L32 6Z" stroke="url(#cosmosGrad)" stroke-width="1.6" stroke-linejoin="round"/>
+                    <circle cx="32" cy="32" r="4" fill="#ffffff"/>
+                    <circle cx="32" cy="32" r="14" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="2 4"/>
+                </svg>
+            </div>
+
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.07] border border-white/20 text-[11px] tracking-[0.2em] uppercase text-[#e6dcff] mb-6 backdrop-blur-md">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="url(#cosmosGrad)"/>
+                </svg>
+                <span>Посвящается тебе</span>
+            </span>
+
+            <h1 class="serif star-gradient font-medium leading-[1.02] tracking-tight mb-5" style="font-size: clamp(2.85rem, 11.5vw, 5.2rem);">
+                Алия, ты —<br><span class="italic">вся моя Вселенная</span>
+            </h1>
+
+            <p class="text-[15px] sm:text-base text-white/75 font-light max-w-sm leading-relaxed mb-12">
+                Выше всех звезд, ярче далеких галактик и ближе каждого удара моего сердца. Коснись экрана, чтобы услышать свет.
+            </p>
+
+            <a href="#constellation" class="scroll-cue flex flex-col items-center gap-2 text-white/60 text-[11px] tracking-[0.22em] uppercase">
+                <span>Листай вниз</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 9L12 15L18 9" stroke="url(#cosmosGrad)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+        </section>
+
+        <!-- 2. INTERACTIVE CONSTELLATION 'Созвездие Алии' -->
+        <section id="constellation" class="py-12 sm:py-16 reveal-card">
+            <div class="text-center mb-7">
+                <span class="block text-[11px] tracking-[0.24em] uppercase text-[#ffb6d6] mb-2">Интерактивная карта</span>
+                <h2 class="serif star-gradient text-4xl sm:text-5xl font-medium mb-2">Созвездие Алии</h2>
+                <p class="text-sm text-white/70 font-light max-w-sm mx-auto">Нажми на любую из шести звезд, чтобы прочитать, за что я люблю тебя.</p>
+            </div>
+
+            <div class="glass-card p-4 sm:p-6">
+                <div class="constellation-box" id="constellation-box">
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <polyline points="16,66 30,36 48,22 66,40 84,26 72,72" fill="none" stroke="rgba(210,184,255,0.45)" stroke-width="0.45" stroke-dasharray="1.4 1.4"/>
+                    </svg>
+                </div>
+
+                <div class="mt-5 p-5 rounded-2xl bg-white/[0.05] border border-white/15">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span id="star-coords" class="text-[11px] tracking-[0.16em] uppercase text-[#a8c9ff]">RA 04h 12m · DEC +52° 18′</span>
+                        <span id="star-num" class="text-[11px] text-[#ffb6d6]">1 / 6</span>
+                    </div>
+                    <h3 id="star-title" class="serif text-2xl sm:text-3xl text-white mb-1.5">Твоя улыбка</h3>
+                    <p id="star-desc" class="text-sm text-white/75 font-light leading-relaxed">
+                        Она способна осветить даже самую темную ночь ярче миллиарда далеких галактик.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SCALE OF LOVE SLIDER 'Масштаб моей любви' -->
+        <section id="scale" class="py-12 sm:py-16 reveal-card">
+            <div class="text-center mb-7">
+                <span class="block text-[11px] tracking-[0.24em] uppercase text-[#a8c9ff] mb-2">Измерение чувств</span>
+                <h2 class="serif star-gradient text-4xl sm:text-5xl font-medium mb-2">Масштаб моей любви</h2>
+                <p class="text-sm text-white/70 font-light max-w-sm mx-auto">Проведи по линии и увидишь, как далеко уходит мое чувство к тебе.</p>
+            </div>
+
+            <div class="glass-card p-7 sm:p-10 text-center">
+                <div id="scale-icon-wrap" class="w-20 h-20 mx-auto mb-5 rounded-full flex items-center justify-center bg-white/[0.07] border border-white/20 transition-transform duration-500">
+                    <svg id="scale-svg" width="38" height="38" viewBox="0 0 48 48" fill="none"></svg>
+                </div>
+
+                <div id="scale-metric" class="text-[11px] tracking-[0.2em] uppercase text-[#ffb6d6] mb-1.5">Ближе всего</div>
+                <h3 id="scale-title" class="serif text-3xl sm:text-4xl text-white mb-2.5">Эта комната</h3>
+                <p id="scale-text" class="text-sm text-white/75 font-light max-w-sm mx-auto mb-8 min-h-[44px] leading-relaxed"></p>
+
+                <div class="max-w-md mx-auto mb-3">
+                    <input type="range" min="0" max="5" step="1" value="0" id="love-slider" class="love-range" aria-label="Масштаб моей любви">
+                </div>
+                <div class="flex justify-between max-w-md mx-auto text-[11px] text-white/50">
+                    <span>Эта комната</span>
+                    <span>Галактика</span>
+                    <span>Бесконечность</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SECRET LETTER 'Секретное письмо' -->
+        <section id="secret" class="py-12 sm:py-16 reveal-card">
+            <div class="glass-card p-8 sm:p-11 text-center">
+                <span class="block text-[11px] tracking-[0.24em] uppercase text-[#d2b8ff] mb-2">Только для тебя</span>
+                <h2 class="serif star-gradient text-4xl sm:text-5xl font-medium mb-2.5">Секретное письмо</h2>
+                <p class="text-sm text-white/70 font-light max-w-sm mx-auto mb-8">Удерживай палец на круге 1.5 секунды, чтобы открыть послание.</p>
+
+                <div class="flex justify-center">
+                    <button id="hold-btn" class="hold-circle" type="button" aria-label="Удерживай, чтобы открыть письмо">
+                        <svg class="hold-svg" viewBox="0 0 138 138">
+                            <circle cx="69" cy="69" r="64" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2.5"/>
+                            <circle id="hold-progress" cx="69" cy="69" r="64" fill="none" stroke="url(#ringGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="402.12" stroke-dashoffset="402.12"/>
+                        </svg>
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" class="mb-1.5">
+                            <path d="M12 20.5s-7-4.4-7-9.6a3.9 3.9 0 0 1 7-2.4 3.9 3.9 0 0 1 7 2.4c0 5.2-7 9.6-7 9.6Z" stroke="url(#cosmosGrad)" stroke-width="1.5" stroke-linejoin="round"/>
+                        </svg>
+                        <span id="hold-label" class="text-[10px] tracking-[0.16em] uppercase text-[#e6dcff]">Удерживай</span>
+                    </button>
+                </div>
+
+                <div id="letter-content" class="letter-content">
+                    <div class="w-16 h-px bg-gradient-to-r from-transparent via-[#ffb6d6] to-transparent mx-auto mb-6"></div>
+                    <p class="serif italic text-xl sm:text-2xl text-white leading-relaxed max-w-lg mx-auto mb-4">
+                        «Алия, если однажды ты засомневаешься, как много значишь для меня — просто посмотри на небо. Среди миллиардов звезд нет ни одной, что светила бы моему сердцу так же дорого, как ты.»
+                    </p>
+                    <p class="text-[11px] tracking-[0.2em] uppercase text-[#a8c9ff]">Всегда рядом с тобой</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. OUR TIME COUNTER 'Мы вместе' (Since October 26, 2026) -->
+        <section id="counter" class="py-12 sm:py-16 reveal-card">
+            <div class="text-center mb-7">
+                <span class="block text-[11px] tracking-[0.24em] uppercase text-[#a8c9ff] mb-2">С 26 октября 2026</span>
+                <h2 class="serif star-gradient text-4xl sm:text-5xl font-medium mb-2">Мы вместе</h2>
+                <p class="text-sm text-white/70 font-light max-w-sm mx-auto">Каждая секунда рядом с тобой — самая светлая в моей жизни.</p>
+            </div>
+
+            <div class="glass-card p-6 sm:p-8">
+                <div class="grid grid-cols-4 gap-2.5 sm:gap-4 text-center">
+                    <div class="time-cell py-4 px-2">
+                        <div id="cnt-days" class="serif time-value text-3xl sm:text-5xl text-white font-medium">0</div>
+                        <div class="text-[10px] tracking-[0.14em] uppercase text-white/60 mt-1">Дней</div>
+                    </div>
+                    <div class="time-cell py-4 px-2">
+                        <div id="cnt-hours" class="serif time-value text-3xl sm:text-5xl text-white font-medium">00</div>
+                        <div class="text-[10px] tracking-[0.14em] uppercase text-white/60 mt-1">Часов</div>
+                    </div>
+                    <div class="time-cell py-4 px-2">
+                        <div id="cnt-mins" class="serif time-value text-3xl sm:text-5xl text-white font-medium">00</div>
+                        <div class="text-[10px] tracking-[0.14em] uppercase text-white/60 mt-1">Минут</div>
+                    </div>
+                    <div class="time-cell py-4 px-2">
+                        <div id="cnt-secs" class="serif time-value text-3xl sm:text-5xl text-[#ffb6d6] font-medium">00</div>
+                        <div class="text-[10px] tracking-[0.14em] uppercase text-white/60 mt-1">Секунд</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. FINALE 'Соединить наши сердца' -->
+        <section id="finale" class="py-12 sm:py-16 pb-20 text-center reveal-card">
+            <div class="glass-card p-8 sm:p-12">
+                <p class="serif italic text-2xl sm:text-3xl text-white/95 leading-relaxed max-w-md mx-auto mb-8">
+                    «Если бы я мог подарить тебе всю галактику, я бы всё равно искал что-то еще красивее — потому что ты достойна бесконечности.»
+                </p>
+
+                <button id="connect-btn" class="cosmic-btn" type="button">
+                    <span>Соединить наши сердца</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 20.5s-7-4.4-7-9.6a3.9 3.9 0 0 1 7-2.4 3.9 3.9 0 0 1 7 2.4c0 5.2-7 9.6-7 9.6Z" stroke="url(#cosmosGrad)" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M12 2L12.9 4.7L15.5 5.5L12.9 6.3L12 9L11.1 6.3L8.5 5.5L11.1 4.7L12 2Z" fill="#ffffff"/>
+                    </svg>
+                </button>
+
+                <div id="finale-reveal" class="finale-reveal">
+                    <div class="w-20 h-px bg-gradient-to-r from-transparent via-[#ffb6d6] to-transparent mx-auto mb-5"></div>
+                    <p class="serif italic text-2xl sm:text-3xl star-gradient leading-relaxed max-w-lg mx-auto mb-3">
+                        «С 26 октября 2026 года вся эта Вселенная принадлежит тебе, Алия»
+                    </p>
+                    <p class="text-[11px] tracking-[0.2em] uppercase text-white/60">
+                        Ты — мое самое красивое созвездие
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /* =========================================================
+           1. RETINA CANVAS: TWINKLING STARS, COMETS, RIPPLES, HEART
+           ========================================================= */
+        const canvas = document.getElementById('cosmos-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let vw = window.innerWidth;
+        let vh = window.innerHeight;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        const stars = [];
+        const comets = [];
+        const ripples = [];
+        const particles = [];
+
+        let parallaxX = 0, parallaxY = 0;
+        let targetPX = 0, targetPY = 0;
+        let starSpeed = 1, targetSpeed = 1;
+
+        function resizeCanvas() {
+            vw = window.innerWidth;
+            vh = window.innerHeight;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = vw * dpr;
+            canvas.height = vh * dpr;
+            canvas.style.width = vw + 'px';
+            canvas.style.height = vh + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function initStars() {
+            stars.length = 0;
+            const count = Math.min(180, Math.floor((vw * vh) / 5200));
+            const colors = ['#ffffff', '#cfe0ff', '#e4d4ff', '#ffd6e9'];
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * vw,
+                    y: Math.random() * vh,
+                    r: Math.random() * 1.6 + 0.35,
+                    depth: Math.random() * 0.8 + 0.2,
+                    alpha: Math.random() * 0.7 + 0.3,
+                    phase: Math.random() * Math.PI * 2,
+                    twinkle: Math.random() * 0.025 + 0.008,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+        }
+
+        function spawnComet() {
+            const fromLeft = Math.random() > 0.35;
+            const angle = (Math.random() * 0.28 + 0.32);
+            const speed = Math.random() * 5 + 6;
+            comets.push({
+                x: fromLeft ? Math.random() * vw * 0.65 : vw * 0.3 + Math.random() * vw * 0.7,
+                y: -20,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                len: Math.random() * 90 + 70,
+                life: 1,
+                decay: Math.random() * 0.012 + 0.009
+            });
+        }
+
+        function spawnRippleBurst(x, y, count = 14) {
+            ripples.push({ x, y, r: 4, maxR: 72, alpha: 0.7 });
+            const colors = ['#ffffff', '#a8c9ff', '#d2b8ff', '#ff9ec7'];
+            for (let i = 0; i < count; i++) {
+                const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+                const spd = Math.random() * 2.8 + 1.0;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(a) * spd,
+                    vy: Math.sin(a) * spd,
+                    size: Math.random() * 2.1 + 0.7,
+                    alpha: 1,
+                    decay: Math.random() * 0.018 + 0.014,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+        }
+
+        function spawnHeartBurst(cx, cy) {
+            const total = 150;
+            const scale = Math.min(vw, vh) * 0.016;
+            const colors = ['#ffffff', '#ff9ec7', '#ffb6d6', '#d2b8ff', '#a8c9ff'];
+            for (let i = 0; i < total; i++) {
+                const t = (Math.PI * 2 * i) / total;
+                const hx = 16 * Math.pow(Math.sin(t), 3);
+                const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                const spread = 0.88 + Math.random() * 0.28;
+                particles.push({
+                    x: cx,
+                    y: cy,
+                    vx: (hx * scale * spread) / 26,
+                    vy: (hy * scale * spread) / 26,
+                    size: Math.random() * 2.4 + 0.8,
+                    alpha: 1,
+                    decay: Math.random() * 0.0045 + 0.004,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+            ripples.push({ x: cx, y: cy, r: 10, maxR: Math.max(vw, vh) * 0.72, alpha: 0.85 });
+            setTimeout(() => {
+                ripples.push({ x: cx, y: cy, r: 6, maxR: Math.max(vw, vh) * 0.55, alpha: 0.6 });
+            }, 220);
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, vw, vh);
+
+            parallaxX += (targetPX - parallaxX) * 0.07;
+            parallaxY += (targetPY - parallaxY) * 0.07;
+            starSpeed += (targetSpeed - starSpeed) * 0.06;
+
+            // Draw twinkling stars
+            for (let i = 0; i < stars.length; i++) {
+                const s = stars[i];
+                s.phase += s.twinkle * starSpeed;
+                const a = Math.max(0.15, Math.min(1, s.alpha + Math.sin(s.phase) * 0.35));
+                const sx = (s.x + parallaxX * s.depth + vw) % vw;
+                const sy = (s.y + parallaxY * s.depth + vh) % vh;
+                ctx.globalAlpha = a;
+                ctx.fillStyle = s.color;
+                ctx.beginPath();
+                ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Random gentle comets
+            if (Math.random() < 0.004 * Math.min(starSpeed, 2)) spawnComet();
+
+            // Draw comets
+            for (let i = comets.length - 1; i >= 0; i--) {
+                const c = comets[i];
+                c.x += c.vx * starSpeed;
+                c.y += c.vy * starSpeed;
+                c.life -= c.decay;
+                if (c.life <= 0 || c.y > vh + 100 || c.x > vw + 100) {
+                    comets.splice(i, 1);
+                    continue;
+                }
+                const tx = c.x - c.vx * (c.len / 7);
+                const ty = c.y - c.vy * (c.len / 7);
+                const grad = ctx.createLinearGradient(c.x, c.y, tx, ty);
+                grad.addColorStop(0, `rgba(255, 255, 255, ${c.life})`);
+                grad.addColorStop(0.4, `rgba(255, 182, 214, ${c.life * 0.6})`);
+                grad.addColorStop(1, 'rgba(79, 140, 255, 0)');
+                ctx.globalAlpha = 1;
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.moveTo(c.x, c.y);
+                ctx.lineTo(tx, ty);
+                ctx.stroke();
+            }
+
+            // Draw touch ripples
+            for (let i = ripples.length - 1; i >= 0; i--) {
+                const rp = ripples[i];
+                rp.r += (rp.maxR - rp.r) * 0.065;
+                rp.alpha -= 0.015;
+                if (rp.alpha <= 0.01) {
+                    ripples.splice(i, 1);
+                    continue;
+                }
+                ctx.globalAlpha = rp.alpha;
+                ctx.strokeStyle = 'rgba(220, 200, 255, 0.9)';
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            // Draw burst particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vx *= 0.982;
+                p.vy *= 0.982;
+                p.alpha -= p.decay;
+                if (p.alpha <= 0.01) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => { resizeCanvas(); initStars(); });
+        window.onload = function () {
+            resizeCanvas();
+            initStars();
+            animate();
+        };
+
+        /* =========================================================
+           2. GENERATIVE WEB AUDIO (AUTO-START ON FIRST TAP/SCROLL)
+           ========================================================= */
+        let audioCtx = null;
+        let masterGain = null;
+        let soundOn = true;
+        let audioStarted = false;
+        let chordInterval = null;
+
+        const chords = [
+            [174.61, 220.00, 261.63, 329.63], // Fmaj7
+            [164.81, 196.00, 246.94, 293.66], // Em7
+            [146.83, 174.61, 220.00, 261.63], // Dm7
+            [130.81, 164.81, 196.00, 246.94]  // Cmaj7
+        ];
+        let chordIndex = 0;
+
+        const soundBtn = document.getElementById('sound-btn');
+        const soundIcon = document.getElementById('sound-icon');
+
+        function updateSoundIcon(active) {
+            soundBtn.classList.toggle('active', active);
+            soundIcon.innerHTML = active
+                ? `<path d="M11 5L6 9H3V15H6L11 19V5Z" stroke="url(#cosmosGrad)" stroke-width="1.5" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" stroke="url(#cosmosGrad)" stroke-width="1.4" stroke-linecap="round"/>`
+                : `<path d="M11 5L6 9H3V15H6L11 19V5Z" stroke="url(#cosmosGrad)" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 9L20 15M20 9L16 15" stroke="url(#cosmosGrad)" stroke-width="1.4" stroke-linecap="round"/>`;
+        }
+
+        function playPadChord() {
+            if (!soundOn || !audioCtx) return;
+            const freqs = chords[chordIndex % chords.length];
+            chordIndex++;
+            const now = audioCtx.currentTime;
+            freqs.forEach(freq => {
+                const osc = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                g.gain.setValueAtTime(0.0001, now);
+                g.gain.exponentialRampToValueAtTime(0.025, now + 1.8);
+                g.gain.exponentialRampToValueAtTime(0.0001, now + 6.4);
+                osc.connect(g);
+                g.connect(masterGain);
+                osc.start(now);
+                osc.stop(now + 6.6);
+            });
+        }
+
+        function playChime(freq = 587.33) {
+            if (!soundOn || !audioCtx) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.exponentialRampToValueAtTime(0.045, now + 0.03);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 1.25);
+            osc.connect(g);
+            g.connect(masterGain);
+            osc.start(now);
+            osc.stop(now + 1.35);
+        }
+
+        function ensureAudioStarted() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                audioCtx = new AC();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = 0.72;
+                masterGain.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            if (!audioStarted && soundOn) {
+                audioStarted = true;
+                updateSoundIcon(true);
+                playPadChord();
+                chordInterval = setInterval(playPadChord, 6200);
+            }
+        }
+
+        ['pointerdown', 'touchstart', 'scroll'].forEach(ev => {
+            window.addEventListener(ev, () => {
+                if (soundOn && (!audioStarted || (audioCtx && audioCtx.state === 'suspended'))) {
+                    ensureAudioStarted();
+                }
+            }, { passive: true });
+        });
+
+        soundBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!audioCtx) ensureAudioStarted();
+            soundOn = !soundOn;
+            updateSoundIcon(soundOn);
+            if (soundOn) {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                audioStarted = true;
+                playPadChord();
+                clearInterval(chordInterval);
+                chordInterval = setInterval(playPadChord, 6200);
+            } else {
+                clearInterval(chordInterval);
+            }
+        });
+
+        /* =========================================================
+           3. GYROSCOPE PARALLAX & TOUCH RIPPLES
+           ========================================================= */
+        const gyroBtn = document.getElementById('gyro-btn');
+        const gyroText = document.getElementById('gyro-text');
+
+        function onDeviceOrientation(e) {
+            if (e.gamma === null || e.beta === null) return;
+            targetPX = Math.max(-32, Math.min(32, e.gamma * 1.1));
+            targetPY = Math.max(-32, Math.min(32, (e.beta - 45) * 0.9));
+        }
+
+        gyroBtn.addEventListener('click', async () => {
+            try {
+                if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+                    const perm = await DeviceOrientationEvent.requestPermission();
+                    if (perm === 'granted') {
+                        window.addEventListener('deviceorientation', onDeviceOrientation);
+                        gyroBtn.classList.add('active');
+                        gyroText.textContent = 'Гироскоп';
+                    } else {
+                        gyroText.textContent = 'Тач';
+                    }
+                } else {
+                    window.addEventListener('deviceorientation', onDeviceOrientation);
+                    gyroBtn.classList.add('active');
+                    gyroText.textContent = 'Гироскоп';
+                }
+            } catch {
+                gyroText.textContent = 'Тач';
+            }
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            targetPX = (e.clientX - vw / 2) * 0.032;
+            targetPY = (e.clientY - vh / 2) * 0.032;
+        }, { passive: true });
+
+        window.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('button') || e.target.closest('input') || e.target.closest('a')) return;
+            spawnRippleBurst(e.clientX, e.clientY, 12);
+            playChime(460 + Math.random() * 260);
+        }, { passive: true });
+
+        /* =========================================================
+           4. INTERACTIVE CONSTELLATION 'Созвездие Алии'
+           ========================================================= */
+        const constellationData = [
+            { x: 16, y: 66, coords: 'RA 04h 12m · DEC +52° 18′', title: 'Твоя улыбка', desc: 'Она способна осветить даже самую темную ночь ярче миллиарда далеких галактик.', freq: 523.25 },
+            { x: 30, y: 36, coords: 'RA 06h 45m · DEC +41° 09′', title: 'Твой голос', desc: 'Самая спокойная и нежная мелодия во всей Вселенной, которую хочется слушать бесконечно.', freq: 587.33 },
+            { x: 48, y: 22, coords: 'RA 09h 18m · DEC +63° 44′', title: 'Твоя доброта', desc: 'Чистый свет твоей души делает теплее всё, к чему ты прикасаешься.', freq: 659.25 },
+            { x: 66, y: 40, coords: 'RA 12h 04m · DEC +38° 21′', title: 'Твои глаза', desc: 'В них больше глубины, магии и красоты, чем в любом снимке ночного космоса.', freq: 783.99 },
+            { x: 84, y: 26, coords: 'RA 15h 37m · DEC +57° 12′', title: 'Твой смех', desc: 'В этот миг время будто замирает, и я понимаю, что счастлив по-настоящему.', freq: 880.00 },
+            { x: 72, y: 72, coords: 'RA 21h 55m · DEC +49° 02′', title: 'Наше будущее', desc: 'Любая дорога, любое расстояние и любое время — только рядом с тобой, Алия.', freq: 987.77 }
+        ];
+
+        const box = document.getElementById('constellation-box');
+        const starCoords = document.getElementById('star-coords');
+        const starNum = document.getElementById('star-num');
+        const starTitle = document.getElementById('star-title');
+        const starDesc = document.getElementById('star-desc');
+
+        constellationData.forEach((st, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'star-btn' + (idx === 0 ? ' active' : '');
+            btn.style.left = st.x + '%';
+            btn.style.top = st.y + '%';
+            btn.setAttribute('aria-label', st.title);
+            btn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="url(#cosmosGrad)"/></svg>`;
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.star-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                starCoords.textContent = st.coords;
+                starNum.textContent = `${idx + 1} / 6`;
+                starTitle.textContent = st.title;
+                starDesc.textContent = st.desc;
+                playChime(st.freq);
+                const r = btn.getBoundingClientRect();
+                spawnRippleBurst(r.left + r.width / 2, r.top + r.height / 2, 16);
+                if (navigator.vibrate) navigator.vibrate(12);
+            });
+            box.appendChild(btn);
+        });
+
+        /* =========================================================
+           5. SCALE OF LOVE SLIDER
+           ========================================================= */
+        const scaleLevels = [
+            { metric: 'Ближе всего', title: 'Эта комната', text: 'Самое уютное место на Земле — там, где я слышу твое дыхание рядом.', speed: 1.0, svg: `<path d="M24 38C24 38 9 29.2 9 18.8C9 14.1 12.6 10.5 17.1 10.5C19.8 10.5 22.4 11.9 24 14.1C25.6 11.9 28.2 10.5 30.9 10.5C35.4 10.5 39 14.1 39 18.8C39 29.2 24 38 24 38Z" stroke="url(#cosmosGrad)" stroke-width="1.8" stroke-linejoin="round"/>` },
+            { metric: 'Огни ночного города', title: 'Весь город', text: 'Среди тысяч окон и огней мое сердце всегда безошибочно находит тебя.', speed: 1.35, svg: `<path d="M8 38V20L16 14V38M16 38V10L28 16V38M28 38V22L40 18V38" stroke="url(#cosmosGrad)" stroke-width="1.6" stroke-linejoin="round"/>` },
+            { metric: '12 742 км', title: 'Вся планета', text: 'Все океаны и вершины Земли не вместили бы и части моей нежности к тебе.', speed: 1.75, svg: `<circle cx="24" cy="24" r="14" stroke="url(#cosmosGrad)" stroke-width="1.6"/><path d="M11 22H37M14 15H34M14 33H34" stroke="url(#cosmosGrad)" stroke-width="1.3"/>` },
+            { metric: 'Миллиарды километров', title: 'Солнечная система', text: 'Ты — мое Солнце, вокруг которого спокойно и светло вращается весь мой мир.', speed: 2.2, svg: `<circle cx="24" cy="24" r="5" stroke="url(#cosmosGrad)" stroke-width="1.8"/><circle cx="24" cy="24" r="12" stroke="url(#cosmosGrad)" stroke-width="1.1" stroke-dasharray="2 3"/><circle cx="24" cy="24" r="18" stroke="url(#cosmosGrad)" stroke-width="1.2"/>` },
+            { metric: '105 700 световых лет', title: 'Млечный Путь', text: 'Даже все звезды нашей галактики меркнут перед теплом твоей улыбки.', speed: 2.9, svg: `<circle cx="24" cy="24" r="4" stroke="url(#cosmosGrad)" stroke-width="1.8"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(-24 24 24)" stroke="url(#cosmosGrad)" stroke-width="1.6"/>` },
+            { metric: '∞ — за гранью Вселенной', title: 'Бесконечность', text: 'Выше всех звезд, времени и пространства. Я люблю тебя навсегда, Алия.', speed: 3.8, svg: `<path d="M31.5 18C38.5 18 38.5 30 31.5 30C24.5 30 22.5 18 16.5 18C9.5 18 9.5 30 16.5 30C22.5 30 24.5 18 31.5 18Z" stroke="url(#cosmosGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>` }
+        ];
+
+        const loveSlider = document.getElementById('love-slider');
+        const scaleMetric = document.getElementById('scale-metric');
+        const scaleTitle = document.getElementById('scale-title');
+        const scaleText = document.getElementById('scale-text');
+        const scaleSvg = document.getElementById('scale-svg');
+        const scaleIconWrap = document.getElementById('scale-icon-wrap');
+
+        function applyScale(i) {
+            const item = scaleLevels[i];
+            scaleMetric.textContent = item.metric;
+            scaleTitle.textContent = item.title;
+            scaleText.textContent = item.text;
+            scaleSvg.innerHTML = item.svg;
+            targetSpeed = item.speed;
+            scaleIconWrap.style.transform = `scale(${1 + i * 0.04})`;
+            const pct = (i / (scaleLevels.length - 1)) * 100;
+            loveSlider.style.background = `linear-gradient(90deg, #4f8cff 0%, #b89aff ${pct * 0.55}%, #ff9ec7 ${pct}%, rgba(255,255,255,0.16) ${pct}%)`;
+        }
+        loveSlider.addEventListener('input', (e) => applyScale(Number(e.target.value)));
+        applyScale(0);
+
+        /* =========================================================
+           6. SECRET LETTER (1.5s HOLD WITH SVG PROGRESS RING)
+           ========================================================= */
+        const holdBtn = document.getElementById('hold-btn');
+        const holdProgress = document.getElementById('hold-progress');
+        const holdLabel = document.getElementById('hold-label');
+        const letterContent = document.getElementById('letter-content');
+        const CIRCUMFERENCE = 402.12;
+        let holdRaf = null;
+        let holdStart = 0;
+        let letterOpen = false;
+
+        function cancelHold() {
+            if (letterOpen) return;
+            cancelAnimationFrame(holdRaf);
+            holdProgress.style.strokeDashoffset = CIRCUMFERENCE;
+            holdLabel.textContent = 'Удерживай';
+        }
+
+        holdBtn.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            if (letterOpen) return;
+            holdStart = performance.now();
+            holdLabel.textContent = 'Открываю...';
+            function tick(now) {
+                const p = Math.min(1, (now - holdStart) / 1500);
+                holdProgress.style.strokeDashoffset = CIRCUMFERENCE * (1 - p);
+                if (p < 1) {
+                    holdRaf = requestAnimationFrame(tick);
+                } else {
+                    letterOpen = true;
+                    holdLabel.textContent = 'Открыто';
+                    letterContent.classList.add('open');
+                    if (navigator.vibrate) navigator.vibrate([20, 35, 25]);
+                    const r = holdBtn.getBoundingClientRect();
+                    spawnRippleBurst(r.left + r.width / 2, r.top + r.height / 2, 28);
+                    playChime(659.25);
+                }
+            }
+            holdRaf = requestAnimationFrame(tick);
+        });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => holdBtn.addEventListener(ev, cancelHold));
+
+        /* =========================================================
+           7. LIVE COUNTER SINCE OCTOBER 26, 2026
+           ========================================================= */
+        const startDate = new Date('2026-10-26T00:00:00');
+        const cntDays = document.getElementById('cnt-days');
+        const cntHours = document.getElementById('cnt-hours');
+        const cntMins = document.getElementById('cnt-mins');
+        const cntSecs = document.getElementById('cnt-secs');
+
+        function updateCounter() {
+            const now = new Date();
+            let diff = Math.max(0, Math.floor((now - startDate) / 1000));
+            const days = Math.floor(diff / 86400);
+            diff %= 86400;
+            const hours = Math.floor(diff / 3600);
+            diff %= 3600;
+            const mins = Math.floor(diff / 60);
+            const secs = diff % 60;
+
+            cntDays.textContent = days;
+            cntHours.textContent = String(hours).padStart(2, '0');
+            cntMins.textContent = String(mins).padStart(2, '0');
+            cntSecs.textContent = String(secs).padStart(2, '0');
+        }
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        /* =========================================================
+           8. FINALE 'Соединить наши сердца'
+           ========================================================= */
+        const connectBtn = document.getElementById('connect-btn');
+        const finaleFlash = document.getElementById('finale-flash');
+        const finaleReveal = document.getElementById('finale-reveal');
+
+        connectBtn.addEventListener('click', (e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            const cx = vw / 2;
+            const cy = Math.max(vh * 0.35, Math.min(vh * 0.6, r.top - 40));
+
+            finaleFlash.classList.add('active');
+            targetSpeed = 0.35;
+            if (navigator.vibrate) navigator.vibrate([25, 35, 55]);
+
+            const chordNotes = [261.63, 329.63, 392.00, 493.88, 587.33, 659.25, 783.99];
+            chordNotes.forEach((f, idx) => setTimeout(() => playChime(f), idx * 95));
+
+            setTimeout(() => {
+                spawnHeartBurst(cx, cy);
+                spawnComet();
+                setTimeout(spawnComet, 240);
+                setTimeout(spawnComet, 520);
+                finaleReveal.classList.add('open');
+                targetSpeed = 2.4;
+            }, 300);
+
+            setTimeout(() => {
+                finaleFlash.classList.remove('active');
+            }, 1250);
+        });
+
+        /* =========================================================
+           9. SCROLL PROGRESS & INTERSECTION OBSERVER
+           ========================================================= */
+        const scrollLine = document.getElementById('scroll-line');
+        window.addEventListener('scroll', () => {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+            scrollLine.style.width = Math.min(100, Math.max(0, pct)) + '%';
+        }, { passive: true });
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('is-visible');
+            });
+        }, { threshold: 0.14 });
+        document.querySelectorAll('.reveal-card').forEach(el => io.observe(el));
+    </script>
+</body>
+</html>
